@@ -5,23 +5,38 @@
 > multivariate time series.” *Physical Review E*, **111**(2), 024308.
 > [DOI 10.1103/PhysRevE.111.024308](https://doi.org/10.1103/PhysRevE.111.024308).
 
-This project implements the outgoing and incoming transfer entropy method of
-[Lee (2025)](https://doi.org/10.1103/PhysRevE.111.024308) for multivariate
-time series. OutTE measures transfer from one variable to its selected
-outgoing neighbors **jointly**. InTE measures transfer from selected
-incoming neighbors jointly to one variable.
+OutTE is a Python implementation of the method described in the paper above
+for identifying key drivers in stochastic dynamical systems from multivariate
+time series. Outgoing transfer entropy (OutTE) measures predictive information
+transferred from one variable to its selected outgoing neighbors **jointly**,
+rather than summing pairwise transfer entropies. Incoming transfer entropy
+(InTE) measures transfer from selected incoming neighbors jointly to one variable.
+
+The software accepts CSV or TSV time series, infers a directed network or
+uses a supplied network, and computes node-level OutTE and InTE in bits.
+It also includes synthetic examples from the paper.
+
+**If you use this software in your research, please cite the paper above.**
+Citation metadata is available in [CITATION.cff](CITATION.cff).
 
 ## Quick start
 
 On Linux x86-64, first install a recent Conda distribution and make `conda`,
-`git`, and `curl` available. In the project directory run:
+`git`, and `curl` available. Clone the repository and run:
 
 ```sh
+git clone https://github.com/julianlee21/OutTE.git
+cd OutTE
 ./scripts/bootstrap
 ./scripts/run examples/paper_models.py sr run-sr
 ./scripts/run -m outte_pre run-sr/observations.csv run-sr-scores --alphabet-size 2
 cat run-sr-scores/edges.tsv
 cat run-sr-scores/scores.tsv
+```
+
+To run the tests (optional):
+
+```sh
 ./scripts/run -m unittest discover -s tests -v
 ```
 
@@ -31,6 +46,7 @@ v1.6.0 from its pinned GitHub commit. A separate JIDT download is
 unnecessary because the installed IDTxl distribution provides the JAR.
 The runtime is local to the project by default. Set `OUTTE_RUNTIME_DIR`
 to place downloads and the installed environment outside the source tree.
+
 ### Example input and output
 
 The bundled SR example generates 300 observations of the binary source
@@ -99,6 +115,9 @@ preserves row order and performs no imputation.
 ./scripts/run -m outte_pre observations.tsv run-known --edges supplied-edges.tsv
 ./scripts/run -m outte_pre observations.tsv run-unpruned --unpruned
 ```
+
+If you used the manual setup instead of the bootstrap, run `outte-pre`
+in the activated virtual environment in place of `./scripts/run -m outte_pre`.
 
 The default learns the graph by the paper's Gaussian CMI workflow. To score
 a supplied graph, use a TSV with exactly two columns headed `source` and
