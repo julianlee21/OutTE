@@ -1,0 +1,11 @@
+OutTE for PRE 111, 024308
+Copyright (C) 2026 Julian Lee.
+
+The original OutTE code and examples are licensed under the GNU General
+Public License version 3 or, at your option, any later version. See LICENSE.
+SPDX-License-Identifier: GPL-3.0-or-later
+
+The installation fetches IDTxl and uses the JIDT JAR provided by that
+distribution. Both retain their own license and attribution. Neither
+package's source nor its binaries are included in this repository.
+See README.md and docs/RELEASE.md for licensing and source links.

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+runtime="${OUTTE_RUNTIME_DIR:-$root/.runtime}"
+export JAVA_HOME="$runtime/java"
+export PATH="$JAVA_HOME/bin:$PATH"
+unset PYTHONPATH PYTHONHOME
+export PYTHONNOUSERSITE=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+exec "$runtime/python/bin/python" -B "$@"

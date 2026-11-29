@@ -1,0 +1,17 @@
+# IDTxl's release tag is v1.6.0; its Python metadata uses the spelling 1.6.
+idtxl @ git+https://github.com/pwollstadt/IDTxl.git@8d3dacfabe92715e69032310dcb043d9a46d01b9
+numpy==1.26.4
+scipy==1.15.2
+JPype1==1.5.2
+statsmodels==0.14.4
+pandas==2.2.3
+networkx==3.4.2
+h5py==3.13.0
+setuptools==75.8.2
+wheel==0.45.1
+packaging==24.2
+patsy==1.0.1
+python-dateutil==2.9.0.post0
+pytz==2025.1
+tzdata==2025.1
+six==1.17.0

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+runtime="${OUTTE_RUNTIME_DIR:-$root/.runtime}"
+mkdir -p -- "$runtime"
+runtime="$(cd -- "$runtime" && pwd)"
+[[ "$(uname -s)" == Linux && "$(uname -m)" == x86_64 ]] || {
+  echo "This bootstrap targets Linux x86-64. See the manual setup in README.md." >&2
+  exit 1
+}
+conda_bin="${CONDA_EXE:-conda}"
+if [[ ! -x "$runtime/python/bin/python" ]]; then
+  "$conda_bin" create --yes --copy --prefix "$runtime/python" --file "$root/scripts/python-linux-x86_64.lock"
+fi
+if [[ ! -x "$runtime/java/bin/java" ]]; then
+  tmp="$(mktemp -d "$runtime/.java.XXXXXX")"
+  trap 'rm -rf -- "$tmp"' EXIT
+  url='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.19%2B10/OpenJDK17U-jre_x64_linux_hotspot_17.0.19_10.tar.gz'
+  curl --fail --location --silent --show-error --retry 2 "$url" -o "$tmp/java.tar.gz"
+  printf '%s  %s\n' adb5a2364baa51de1ef91bb9911f5a61d24b045fe1d6647cb8050272a3a8ee75 "$tmp/java.tar.gz" | sha256sum -c -
+  mkdir "$tmp/extracted"
+  tar -xzf "$tmp/java.tar.gz" --strip-components=1 -C "$tmp/extracted"
+  mv -- "$tmp/extracted" "$runtime/java"
+fi
+export JAVA_HOME="$runtime/java"
+export PATH="$JAVA_HOME/bin:$PATH"
+unset PYTHONPATH PYTHONHOME
+export PYTHONNOUSERSITE=1
+py="$runtime/python/bin/python"
+"$py" -m pip --isolated install --no-cache-dir --no-build-isolation --requirement "$root/requirements.txt"
+"$py" -m pip --isolated install --no-cache-dir --no-deps --no-build-isolation "$root"
+"$py" -m pip check
+"$py" -B -c 'from outte_pre.runtime import kernel_class; kernel_class()'
