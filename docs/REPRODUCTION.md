@@ -65,9 +65,14 @@ analyzed PRE matrix. The recorded PRE preprocessing joined the species
 abundance table to saliva sample identifiers and the ordered sample
 metadata. Obtain those exact processed artifacts and their reuse terms
 from the relevant authors or data custodians for an exact reproduction.
-The archival PRE runner's input has 879 variables by 286 observations,
-while the paper describes 226 days. Document the actual series and do not
-treat those counts as interchangeable.
+The archived PRE input contains 879 variables and 286 observations,
+matching the December 29, 2024 run log. Its observation columns match
+the collection-day labels in the archived saliva metadata in order.
+The 286 observations come from 277 distinct collection days, with two
+observations on each of nine days. The archived lag-one run uses 285
+adjacent observation pairs. Section V of the paper reports 226 days and
+`Nobs = 225`. The available files and run records do not establish how
+the published counts were obtained.
 
 Given an authorized copy of the old variable-row matrix, transpose it into
 the public format using the converter. It drops the sample-time header and

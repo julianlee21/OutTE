@@ -1,4 +1,9 @@
-# OutTE for PRE 111, 024308
+# OutTE: Outgoing and Incoming Transfer Entropy for Multivariate Time Series
+
+> Julian Lee (2025). “Identifying key drivers in a stochastic dynamical
+> system through estimation of transfer entropy between univariate and
+> multivariate time series.” *Physical Review E*, **111**(2), 024308.
+> [DOI 10.1103/PhysRevE.111.024308](https://doi.org/10.1103/PhysRevE.111.024308).
 
 This project implements the outgoing and incoming transfer entropy method of
 [Lee (2025)](https://doi.org/10.1103/PhysRevE.111.024308) for multivariate
@@ -26,9 +31,37 @@ v1.6.0 from its pinned GitHub commit. A separate JIDT download is
 unnecessary because the installed IDTxl distribution provides the JAR.
 The runtime is local to the project by default. Set `OUTTE_RUNTIME_DIR`
 to place downloads and the installed environment outside the source tree.
-The bundled example generates a source `S` and a binary receiver `R`. On the
-pinned environment it should select `S → R`, yield source OutTE
-close to 1 bit, and give 0 OutTE to the receiver.
+### Example input and output
+
+The bundled SR example generates 300 observations of the binary source
+`S` and receiver `R`. The CSV header names the variables. Each subsequent
+row is a numeric observation in time order. Here are the first three
+observations in `run-sr/observations.csv`.
+
+```csv
+S,R
+0,1
+1,1
+0,0
+```
+
+Running the commands above on all 300 observations gave the following
+tab-separated outputs in `run-sr-scores/`.
+
+**`edges.tsv`**
+
+```tsv
+source	target
+S	R
+```
+
+**`scores.tsv`**
+
+```tsv
+node	outte_bits	inte_bits
+S	0.9980982750541437	0.0
+R	0.0	0.9980982750541437
+```
 
 ### Manual setup
 
@@ -140,9 +173,7 @@ data provenance. No oral samples or derived subject data are distributed.
   and multivariate kernel TE. It is distributed under GPL v3 or later.
   Cite Lizier, *Frontiers in Robotics and AI* 1, 11 (2014),
   [doi:10.3389/frobt.2014.00011](https://doi.org/10.3389/frobt.2014.00011).
-- Cite Lee, *Physical Review E* 111, 024308 (2025),
-  [doi:10.1103/PhysRevE.111.024308](https://doi.org/10.1103/PhysRevE.111.024308),
-  for this method. See [CITATION.cff](CITATION.cff).
+- See the preferred article citation in [CITATION.cff](CITATION.cff).
 
 The original OutTE code and examples are copyright Julian Lee and are
 licensed under GPL-3.0-or-later. See [LICENSE](LICENSE), [NOTICE](NOTICE)
